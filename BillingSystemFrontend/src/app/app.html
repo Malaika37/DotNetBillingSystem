@@ -1,0 +1,513 @@
+<div class="billing-page">
+<!-- TOAST MESSAGE -->
+  @if (successMessage || errorMessage) {
+    <div
+      class="toast-message"
+      [class.toast-success]="successMessage"
+      [class.toast-error]="errorMessage"
+    >
+
+      <div class="toast-icon">
+        @if (successMessage) {
+          ✓
+        } @else {
+          !
+        }
+      </div>
+
+      <div class="toast-content">
+        <strong>
+          @if (successMessage) {
+            Success
+          } @else {
+            Error
+          }
+        </strong>
+
+        <span>
+          {{ successMessage || errorMessage }}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        class="toast-close"
+        (click)="successMessage = ''; errorMessage = ''"
+      >
+        ×
+      </button>
+
+    </div>
+  }
+
+  <!-- =========================
+       TOP HEADER
+  ========================== -->
+  <header class="top-header">
+
+<div class="header-left">
+
+      <div class="company-mark">
+        BS
+      </div>
+
+      <div class="company-info">
+        <div class="company-name">
+          Billing System
+        </div>
+
+        <div class="company-subtitle">
+          Invoice Management
+        </div>
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================
+       MAIN CONTENT
+  ========================== -->
+  <main class="invoice-container">
+
+
+    <!-- =========================
+         PAGE HEADING
+    ========================== -->
+    <div class="page-heading">
+
+      <div>
+        <h1>Create Invoice</h1>
+
+        <p>
+          Create a new customer invoice and enter billing details.
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         INVOICE INFORMATION
+    ========================== -->
+    <section class="form-block">
+
+      <div class="block-heading">
+
+        <div class="block-icon">
+          01
+        </div>
+
+        <div>
+          <h2>Invoice Information</h2>
+          <p>Basic invoice details</p>
+        </div>
+
+      </div>
+
+
+      <div class="field-grid">
+
+        <!-- Invoice Number -->
+        <div class="field-group">
+
+          <label for="invoiceNumber">
+            Invoice Number
+          </label>
+
+          <input
+            id="invoiceNumber"
+            type="text"
+            [value]="invoiceNumber"
+            readonly
+            class="readonly-input"
+          />
+
+          <span class="field-help">
+            Automatically generated
+          </span>
+
+        </div>
+
+
+        <!-- Invoice Date -->
+        <div class="field-group">
+
+          <label for="invoiceDate">
+            Invoice Date
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="invoiceDate"
+            type="date"
+            [(ngModel)]="invoiceDate"
+          />
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         CUSTOMER INFORMATION
+    ========================== -->
+    <section class="form-block">
+
+      <div class="block-heading">
+
+        <div class="block-icon">
+          02
+        </div>
+
+        <div>
+          <h2>Customer Information</h2>
+          <p>Enter customer details</p>
+        </div>
+
+      </div>
+
+
+      <div class="field-grid">
+
+        <!-- Customer Name -->
+        <div class="field-group">
+
+          <label for="customerName">
+            Customer Name
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="customerName"
+            type="text"
+            placeholder="Enter customer name"
+            [(ngModel)]="customerName"
+          />
+
+        </div>
+
+
+        <!-- WhatsApp -->
+        <div class="field-group">
+
+          <label for="whatsapp">
+            WhatsApp Number
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="whatsapp"
+            type="text"
+            placeholder="03XX XXXXXXX"
+            [(ngModel)]="whatsapp"
+          />
+
+          <span class="field-help">
+            Customer is identified by WhatsApp number
+          </span>
+
+        </div>
+
+
+        <!-- Address -->
+        <div class="field-group full-width">
+
+          <label for="address">
+            Customer Address
+          </label>
+
+          <textarea
+            id="address"
+            rows="3"
+            placeholder="Enter customer address"
+            [(ngModel)]="address"
+          ></textarea>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         INVOICE ITEMS
+    ========================== -->
+    <section class="form-block">
+
+      <div class="block-heading">
+
+        <div class="block-icon">
+          03
+        </div>
+
+        <div>
+          <h2>Invoice Items</h2>
+          <p>Add products or services to this invoice</p>
+        </div>
+
+      </div>
+
+
+      <div class="items-area">
+
+        <div class="items-table-wrapper">
+
+        <table class="items-table">
+
+  <thead>
+
+    <tr>
+
+      <th>
+        Item
+      </th>
+
+      <th class="qty-col">
+        Quantity
+      </th>
+
+      <th class="price-col">
+        Unit Price
+      </th>
+
+      <th class="amount-col">
+        Amount
+      </th>
+
+      <th class="action-col">
+        Action
+      </th>
+
+    </tr>
+
+  </thead>
+
+
+  <tbody>
+
+    @for (invoiceItem of items; track $index; let i = $index) {
+
+      <tr>
+
+        <!-- ITEM -->
+        <td>
+          <select
+            [(ngModel)]="invoiceItem.itemId"
+            (ngModelChange)="onItemSelected(invoiceItem)"
+          >
+
+            <option [ngValue]="null">
+              Select item
+            </option>
+
+            @for (item of availableItems; track item.id) {
+
+              <option [ngValue]="item.id">
+                {{ item.name }}
+              </option>
+
+            }
+
+          </select>
+        </td>
+
+
+        <!-- QUANTITY -->
+        <td>
+          <input
+            type="number"
+            min="1"
+            [(ngModel)]="invoiceItem.quantity"
+            (ngModelChange)="calculateItemAmount(invoiceItem)"
+          />
+        </td>
+
+
+        <!-- UNIT PRICE -->
+        <td>
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            [(ngModel)]="invoiceItem.unitPrice"
+            (ngModelChange)="calculateItemAmount(invoiceItem)"
+          />
+        </td>
+
+
+        <!-- AMOUNT -->
+        <td>
+          <input
+            type="text"
+            [value]="invoiceItem.amount | number:'1.2-2'"
+            readonly
+            class="amount-field"
+          />
+        </td>
+
+
+        <!-- REMOVE -->
+        <td class="action-cell">
+
+          <button
+            type="button"
+            class="remove-button"
+            title="Remove item"
+            (click)="removeItem(i)"
+          >
+            ×
+          </button>
+
+        </td>
+
+      </tr>
+
+    }
+
+  </tbody>
+
+</table>
+        </div>
+
+
+        <!-- ADD ITEM -->
+        <button
+          type="button"
+          class="add-item-button"
+          (click)="addItem()"
+        >
+          + Add Item
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         TOTALS
+    ========================== -->
+    <section class="totals-area">
+
+      <div class="totals-box">
+
+
+        <!-- GROSS -->
+        <div class="total-row">
+
+          <span>
+            Gross Amount
+          </span>
+
+          <strong>
+            Rs. {{ grossAmount.toFixed(2) }}
+          </strong>
+
+        </div>
+
+
+        <!-- DISCOUNT -->
+        <div class="total-row">
+
+          <div>
+
+            <span>
+              Discount
+            </span>
+
+            <small>
+              Percentage
+            </small>
+
+          </div>
+
+
+          <div class="discount-control">
+
+            <input
+              type="number"
+              min="0"
+              max="100"
+              [(ngModel)]="discount"
+              (ngModelChange)="onDiscountChange()"
+            />
+
+            <span>
+              %
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="total-line"></div>
+
+
+        <!-- NET -->
+        <div class="total-row final-total">
+
+          <span>
+            Net Amount
+          </span>
+
+          <strong>
+            Rs. {{ netAmount.toFixed(2) }}
+          </strong>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         FORM ACTIONS
+    ========================== -->
+    <div class="form-footer">
+
+      <!-- CLEAR -->
+      <button
+        type="button"
+        class="clear-button"
+        (click)="clearForm()"
+      >
+        Clear
+      </button>
+
+
+      <div class="footer-right">
+
+        <!-- SAVE -->
+        <button
+          type="button"
+          class="save-button"
+          [disabled]="isInvoiceSaved"
+          (click)="saveInvoice()"
+        >
+          {{ isInvoiceSaved ? 'Invoice saved' : 'Save Invoice'}}
+        </button>
+
+
+        <!-- PDF -->
+        <button
+          type="button"
+          class="pdf-button"
+          (click)="generatePdf()"
+        >
+          Generate PDF
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
