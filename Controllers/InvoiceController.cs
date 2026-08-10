@@ -9,10 +9,12 @@ namespace BillingSystem.Controllers
     public class InvoiceController : ControllerBase
     {
         private readonly IInvoiceService _service;
+        private readonly IInvoicePdfService _pdfService;
 
-        public InvoiceController(IInvoiceService service)
+        public InvoiceController(IInvoiceService service, IInvoicePdfService pdfService )
         {
             _service = service;
+            _pdfService = pdfService;
         }
 
         [HttpPost]
@@ -27,6 +29,29 @@ namespace BillingSystem.Controllers
         {
             var invoices = await _service.GetAllInvoicesAsync();
             return Ok(invoices);
+        }
+
+        [HttpGet("next-number")]
+        public async Task<IActionResult> GetNextInvoiceNumber()
+        {
+            var nextNumber = await _service.GetNextInvoiceNumberAsync();
+            return Ok(nextNumber);
+           
+        }
+
+        [HttpGet("{id}/pdf")]
+        public async Task<IActionResult> GeneratePdf(int id)
+        {
+            var pdf = await _pdfService.GenerateInvoicePdfAsync(id);
+            if(pdf == null)
+            {
+                return NotFound("Invoice not found.");
+            }
+            return File(
+                pdf,
+                "application/pdf",
+                $"Invoice_{id}.pdf"
+            );
         }
     }
 }

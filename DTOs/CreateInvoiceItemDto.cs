@@ -4,15 +4,13 @@ namespace BillingSystem.DTOs
 {
     public class CreateInvoiceItemDto
     {
-        [Required]
+      
         public int ItemId { get; set; }
 
-        [Required]
-        public int Quantity { get; set; }
+    
+        public int Quantity { get; set; } = 1;
 
-        [Required]
-        public decimal UnitPrice { get; set; }
-
-        public decimal Amount { get; set; }
+       
+        public decimal? UnitPrice { get; set; }
     }
 }

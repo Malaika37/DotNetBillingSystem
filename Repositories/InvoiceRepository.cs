@@ -39,5 +39,14 @@ namespace BillingSystem.Repositories
             return await _context.Invoices.MaxAsync(x => x.Id) + 1;
         }
 
+        public async Task<Invoice?> GetInvoiceByIdAsync(int id)
+        {
+            return await _context.Invoices
+                .Include(x => x.Customer)
+                .Include(x => x.InvoiceItems)
+                .ThenInclude(x => x.Item)
+                .FirstOrDefaultAsync(x => x.Id == id);
+        }
+
     }
 }

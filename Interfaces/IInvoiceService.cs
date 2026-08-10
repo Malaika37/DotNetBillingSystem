@@ -7,5 +7,7 @@ namespace BillingSystem.Interfaces
     {
         Task<Invoice> CreateInvoiceAsync(CreateInvoiceDto dto);
         Task<List<Invoice>> GetAllInvoicesAsync();
+
+        Task<string> GetNextInvoiceNumberAsync();
     }
 }

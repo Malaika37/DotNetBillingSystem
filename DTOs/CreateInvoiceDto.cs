@@ -4,22 +4,21 @@ namespace BillingSystem.DTOs
 {
     public class CreateInvoiceDto
     {
-        [Required]
-        public string InvoiceNumber { get; set; } = string.Empty;
+        public DateTime? InvoiceDate { get; set; }
 
         [Required]
-        public DateTime InvoiceDate { get; set; }
+        [MaxLength(100)]
+        public string CustomerName { get; set; } = string.Empty;
 
         [Required]
-        public int CustomerId { get; set; }
+        [MaxLength(20)]
+        public string Whatsapp { get; set; } = string.Empty;
 
-        [Required]
-        public decimal GrossAmount { get; set; }
+        [MaxLength(250)]
+        public string Address { get; set; } = string.Empty;
 
-        public decimal Discount { get; set; }
 
-        [Required]
-        public decimal NetAmount { get; set; }
+        public decimal Discount { get; set; } = 0;
 
         public List<CreateInvoiceItemDto> Items { get; set; } = new();
     }

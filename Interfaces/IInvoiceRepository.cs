@@ -8,5 +8,6 @@ namespace BillingSystem.Interfaces
 
         Task<int> GetNextInvoiceNumberAsync();
 
+        Task<Invoice?> GetInvoiceByIdAsync(int id);
     }
 }
